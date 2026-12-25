@@ -18,13 +18,14 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError('');
-    const res = await signIn('credentials', { email, password, redirect: false });
+    const res = await signIn('credentials', { email, password, redirect: false, redirectTo: '/' });
     setLoading(false);
     if (res?.error) {
       setError('Credenciales inválidas');
       return;
     }
-    router.push('/');
+    // Navegación completa para que el middleware reciba la cookie de sesión recién creada.
+    window.location.assign(res?.url || '/');
     router.refresh();
   }
 
